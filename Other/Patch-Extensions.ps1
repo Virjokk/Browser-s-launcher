@@ -5,7 +5,6 @@ param(
 )
 # ====================== НАСТРОЙКИ ======================
 # Браузер: 'chromium' (обычный Chromium/Chrome), 'chromium-gost' (Chromium-Gost) или 'turbo' (портабельный Turbo).
-# Для Turbo путь к resources.pak обычно: c:\progr\turbo\App\resources.pak
 $Browser = 'turbo'
 # Автоматически заменить resources.pak после создания патча:
 # $false — только создать resources.patched.pak, без автоматической замены.
@@ -378,7 +377,6 @@ if (-not $Pak -and $PSScriptRoot) {
 # Для Turbo ищем resources.pak в каталоге установки, если не задан явно.
 if (-not $Pak -and $Browser -eq 'turbo') {
     $turboCandidates = @(
-        'c:\progr\turbo\App',
         "$PSScriptRoot\App",
         "$env:LOCALAPPDATA\Turbo",
         "$env:ProgramFiles\Turbo",
