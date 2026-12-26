@@ -379,9 +379,6 @@ if (-not $Pak -and $Browser -eq 'turbo') {
             if ($found) { $Pak = $found.FullName; break }
         }
     }
-    if (-not $Pak) {
-        Write-Host "Не найден resources.pak для Turbo в стандартных каталогах. Укажите путь явно: -Pak 'c:\path\to\browser\resources.pak'"
-    }
 }
 
 try {
