@@ -364,20 +364,10 @@ function Sha256([byte[]]$b) {
     finally { $sha.Dispose() }
 }
 
-if (-not $Pak -and $PSScriptRoot) {
-    $parentDir = if ([IO.Directory]::Exists("$PSScriptRoot\App")) {$PSScriptRoot} else {Split-Path $PSScriptRoot -Parent}
-    if ($parentDir -and (Test-Path -LiteralPath $parentDir)) {
-        $foundPak = Get-ChildItem -LiteralPath $parentDir -Recurse -Filter 'resources.pak' -ErrorAction SilentlyContinue |
-            Sort-Object LastWriteTime -Descending |
-            Select-Object -First 1
-        if ($foundPak) { $Pak = $foundPak.FullName }
-    }
-}
-
 # Для Turbo ищем resources.pak в каталоге установки, если не задан явно.
 if (-not $Pak -and $Browser -eq 'turbo') {
     $turboCandidates = @(
-        "$PSScriptRoot\App",
+        "$PSScriptRoot",
         "$env:LOCALAPPDATA\Turbo",
         "$env:ProgramFiles\Turbo",
         "${env:ProgramFiles(x86)}\Turbo"
@@ -390,7 +380,7 @@ if (-not $Pak -and $Browser -eq 'turbo') {
         }
     }
     if (-not $Pak) {
-        Write-Host "Не найден resources.pak для Turbo в стандартных каталогах. Укажите путь явно: -Pak 'c:\progr\turbo\App\resources.pak'"
+        Write-Host "Не найден resources.pak для Turbo в стандартных каталогах. Укажите путь явно: -Pak 'c:\path\to\browser\resources.pak'"
     }
 }
 
